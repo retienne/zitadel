@@ -2,6 +2,8 @@ FROM node:24-alpine
 WORKDIR /app
 RUN addgroup --system --gid 1001 nodejs && \
     adduser --system --uid 1001 nextjs
+# Takes Alpine's security fixes when they are released, rather than when the base image is next rebuilt.
+RUN apk upgrade --no-cache
 # The server runs on node alone (entrypoint.sh execs it, the health check is a node script). The
 # package managers the base image ships - npm, corepack and yarn - never run here, and npm's own
 # dependencies (undici, brace-expansion) are what image scanners report against this image, so they
